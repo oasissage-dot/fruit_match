@@ -7,125 +7,148 @@
 <title>Fruit Match Challenge</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  padding: 20px;
+  padding: 16px;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #fff7cc, #dcfce7);
-  color: #164e35;
+  background: linear-gradient(135deg, #dcfce7, #fef9c3);
+  color: #14532d;
+  text-align: center;
   min-height: 100vh;
 }
 
-h1, h2, p { text-align: center; }
+.container {
+  max-width: 760px;
+  margin: auto;
+}
 
-h1 { font-size: clamp(26px, 5vw, 40px); }
+h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 12px 0;
+}
+
+.panel {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: 0 5px 18px #00000015;
+}
+
+input {
+  width: 90%;
+  max-width: 320px;
+  padding: 14px;
+  font-size: 18px;
+  border: 2px solid #86efac;
+  border-radius: 12px;
+  text-align: center;
+}
 
 button {
   border: none;
   border-radius: 12px;
-  padding: 12px 20px;
-  background: #16a34a;
-  color: white;
+  padding: 14px 22px;
   font-size: 17px;
   font-weight: bold;
+  background: #16a34a;
+  color: white;
   cursor: pointer;
+  margin: 6px;
 }
 
 button:disabled {
-  opacity: .5;
-  cursor: default;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-input {
-  padding: 12px;
-  border: 2px solid #86efac;
-  border-radius: 10px;
-  font-size: 18px;
-  width: 100%;
-  margin-bottom: 15px;
-}
-
-#setup {
-  max-width: 400px;
-  margin: 30px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 20px;
-  text-align: center;
+button:active {
+  transform: scale(0.98);
 }
 
 #game {
-  max-width: 750px;
-  margin: auto;
+  display: none;
 }
 
-#hud {
+.stats {
   display: flex;
   justify-content: space-around;
   flex-wrap: wrap;
-  gap: 10px;
-  background: white;
-  border-radius: 15px;
-  padding: 15px;
+  gap: 12px;
+  font-size: 18px;
   font-weight: bold;
+}
+
+#timer {
+  color: #2563eb;
+  font-size: 24px;
 }
 
 #board {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(35px, 15vw, 160px);
-  background: white;
-  border-radius: 20px;
-  padding: 15px;
-  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 55px;
+  margin: 20px 0;
   touch-action: none;
   user-select: none;
 }
 
 .column {
-  display: grid;
-  grid-template-rows: repeat(4, 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 12px;
-  min-width: 0;
+  width: 37%;
 }
 
-.word, .picture {
+.word,
+.picture {
   position: relative;
+  background: #f0fdf4;
+  border: 3px solid #bbf7d0;
+  border-radius: 15px;
+  height: clamp(76px, 17vw, 115px);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid #fbbf24;
-  border-radius: 15px;
-  background: #fffbeb;
   cursor: pointer;
   touch-action: none;
+  margin: 0;
+  padding: 6px;
+  width: 100%;
+  color: #14532d;
 }
 
 .word {
-  font-size: clamp(14px, 3.5vw, 24px);
+  font-size: clamp(13px, 3.5vw, 22px);
   font-weight: bold;
-  padding: 4px;
-  overflow-wrap: anywhere;
 }
 
 .picture img {
   width: 100%;
-  height: 90px;
+  height: 100%;
   object-fit: contain;
   pointer-events: none;
-}
-
-.matched {
-  border-color: #22c55e;
-  background: #dcfce7;
+  user-select: none;
 }
 
 .selected {
-  border-color: #3b82f6;
+  border-color: #2563eb;
   background: #dbeafe;
+}
+
+.connected {
+  border-color: #60a5fa;
+}
+
+.completed {
+  border-color: #16a34a;
+  background: #dcfce7;
 }
 
 #lines {
@@ -135,93 +158,180 @@ input {
   height: 100%;
   pointer-events: none;
   z-index: 5;
+  overflow: visible;
 }
 
 #message {
-  font-size: 19px;
+  min-height: 32px;
+  font-size: 20px;
   font-weight: bold;
-  min-height: 48px;
+  margin: 12px 0;
 }
 
-#leaderboard {
-  max-width: 750px;
-  margin: 25px auto;
-  background: white;
-  border-radius: 20px;
-  padding: 20px;
+#checkButton {
+  background: #2563eb;
+  min-width: 180px;
 }
 
-.rank {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
+#clearButton {
+  background: #64748b;
+}
+
+#playAgain {
+  display: none;
+}
+
+#saveStatus {
+  font-size: 14px;
+  min-height: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #16a34a;
+  color: white;
+  padding: 12px 6px;
+}
+
+td {
+  padding: 11px 6px;
   border-bottom: 1px solid #dcfce7;
-}
-
-.rank span {
   overflow-wrap: anywhere;
 }
 
-.rank:nth-child(1) {
-  background: #fef3c7;
-  border-radius: 10px;
-  font-weight: bold;
+tr:nth-child(even) {
+  background: #f0fdf4;
 }
 
-#restart {
-  display: block;
-  margin: 15px auto;
-}
+@media (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
 
-[hidden] { display: none !important; }
+  .panel {
+    padding: 12px;
+  }
+
+  #board {
+    gap: 35px;
+  }
+
+  .column {
+    width: 39%;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<h1>🍉 Fruit Match Challenge 🍍</h1>
+<div class="container">
 
-<div id="setup">
-  <h2>Ready to play?</h2>
-  <p>Match all four fruits as quickly as you can!</p>
-  <input id="playerName"
-         maxlength="20"
-         placeholder="Enter your player name">
-  <button id="start" disabled>Loading pictures...</button>
-  <p id="setupMessage" role="status"></p>
-</div>
+  <h1>🍉 Fruit Match Challenge 🍍</h1>
 
-<div id="game" hidden>
+  <div id="setup" class="panel">
+    <h2>Welcome, Fruit Explorer!</h2>
+    <p>Enter your player name.</p>
 
-  <div id="hud">
-    <span>👤 <span id="player"></span></span>
-    <span>⏱ <span id="timer">0.00</span>s</span>
-    <span>⭐ <span id="score">0</span>/4</span>
+    <input
+      id="playerName"
+      placeholder="Your name"
+      maxlength="20"
+      autocomplete="off"
+    >
+
+    <br><br>
+
+    <button id="startButton">
+      Start Challenge
+    </button>
+
+    <p id="setupMessage"></p>
   </div>
 
-  <p>Draw a line from each word to its matching picture.</p>
+  <div id="game" class="panel">
 
-  <div id="board">
-    <div id="words" class="column"></div>
-    <div id="pictures" class="column"></div>
-    <svg id="lines"></svg>
+    <div class="stats">
+      <div>
+        👤 <span id="playerDisplay"></span>
+      </div>
+
+      <div>
+        ⏱️ <span id="timer">0.00</span>s
+      </div>
+    </div>
+
+    <p>
+      Match each fruit name to its picture.
+      Check your answers when you are ready!
+    </p>
+
+    <div id="board">
+
+      <div id="words" class="column"></div>
+
+      <div id="pictures" class="column"></div>
+
+      <svg id="lines" aria-hidden="true"></svg>
+
+    </div>
+
+    <p>
+      Connections:
+      <strong id="connectionCount">0</strong> / 4
+    </p>
+
+    <div id="message" aria-live="polite"></div>
+
+    <button id="checkButton" disabled>
+      ✓ Check Answers
+    </button>
+
+    <button id="clearButton">
+      Clear Lines
+    </button>
+
+    <button id="playAgain">
+      Play Again
+    </button>
+
+    <p id="saveStatus" aria-live="polite"></p>
+
   </div>
 
-  <p id="message" role="status"></p>
+  <div class="panel">
 
-  <button id="restart">Play Again</button>
+    <h2>🏆 Top 10 Fastest Players</h2>
 
-</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Time</th>
+        </tr>
+      </thead>
 
-<div id="leaderboard">
-  <h2>🏆 Top 10 Fastest Players</h2>
-  <div id="ranking">Loading scores...</div>
+      <tbody id="leaderboard">
+        <tr>
+          <td colspan="3">Loading scores...</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
 </div>
 
 <script>
 
-// SUPABASE CONNECTION
+// ==========================================
+// 1. SUPABASE CONNECTION
+// ==========================================
 
 const SUPABASE_URL =
   "https://fqhflhtpvoooartintsf.supabase.co";
@@ -229,21 +339,43 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   "sb_publishable_ZdDldrP-H9J-MViPJXbghw_PCgxN6si";
 
-const SCORE_URL =
+const TABLE_URL =
   SUPABASE_URL + "/rest/v1/fruit_match_scores";
 
 const IMAGE_URL =
   SUPABASE_URL +
   "/storage/v1/object/public/fruit-images/";
 
-// FRUIT DATA
+// ==========================================
+// 2. FRUIT DATA
+// ==========================================
 
 const fruits = [
-  "watermelon",
-  "pineapple",
-  "mango",
-  "banana"
+  {
+    id: "watermelon",
+    name: "Watermelon",
+    image: IMAGE_URL + "watermelon.png"
+  },
+  {
+    id: "pineapple",
+    name: "Pineapple",
+    image: IMAGE_URL + "pineapple.png"
+  },
+  {
+    id: "mango",
+    name: "Mango",
+    image: IMAGE_URL + "mango.png"
+  },
+  {
+    id: "banana",
+    name: "Banana",
+    image: IMAGE_URL + "banana.png"
+  }
 ];
+
+// ==========================================
+// 3. GAME VARIABLES
+// ==========================================
 
 const $ = id => document.getElementById(id);
 
@@ -251,256 +383,319 @@ const board = $("board");
 const svg = $("lines");
 
 let playerName = "";
+let connections = new Map();
+
+let selectedWord = null;
+let activePointer = null;
+let previewPoint = null;
+
 let startTime = 0;
-let running = false;
-let saving = false;
-let selected = null;
-let drag = null;
-let timerInterval;
-let round = 0;
+let timerInterval = null;
+let gameActive = false;
+let gameCompleted = false;
 
-const matches = new Set();
+// ==========================================
+// 4. SHUFFLE PICTURES
+// ==========================================
 
-// RANDOMISE PICTURES
+function shuffle(array) {
 
-function shuffle(items) {
-  const result = [...items];
+  const result = [...array];
 
   for (let i = result.length - 1; i > 0; i--) {
+
     const j = Math.floor(Math.random() * (i + 1));
+
     [result[i], result[j]] =
       [result[j], result[i]];
+
   }
 
   return result;
 }
 
-// PRELOAD PICTURES
+// ==========================================
+// 5. PRELOAD FRUIT IMAGES
+// ==========================================
 
-async function preloadImages() {
-  try {
-    await Promise.all(fruits.map(fruit =>
-      new Promise((resolve, reject) => {
-        const image = new Image();
-        image.onload = resolve;
-        image.onerror = reject;
-        image.src = IMAGE_URL + fruit + ".png";
-      })
-    ));
+function preloadImages() {
 
-    $("start").disabled = false;
-    $("start").textContent = "START GAME";
+  return Promise.all(
+    fruits.map(fruit => new Promise((resolve, reject) => {
 
-  } catch (error) {
-    $("setupMessage").textContent =
-      "Pictures could not load. Check the Supabase image URLs and refresh.";
-  }
+      const image = new Image();
+
+      image.onload = resolve;
+      image.onerror = reject;
+
+      image.src = fruit.image;
+
+    }))
+  );
+
 }
 
-// CREATE GAME BOARD
+// ==========================================
+// 6. BUILD GAME BOARD
+// ==========================================
 
-function createBoard() {
+function buildBoard() {
+
   $("words").replaceChildren();
   $("pictures").replaceChildren();
-  svg.replaceChildren();
-
-  matches.clear();
-  selected = null;
-  drag = null;
 
   fruits.forEach(fruit => {
+
     const word = document.createElement("button");
 
+    word.type = "button";
     word.className = "word";
-    word.style.color = "#164e35";
-    word.dataset.fruit = fruit;
-    word.textContent = fruit;
+    word.dataset.word = fruit.id;
+    word.textContent = fruit.name;
 
     $("words").appendChild(word);
+
   });
 
-  shuffle(fruits).forEach(fruit => {
+  shuffle(fruits).forEach((fruit, index) => {
+
     const picture = document.createElement("button");
 
+    picture.type = "button";
     picture.className = "picture";
-    picture.dataset.fruit = fruit;
+    picture.dataset.fruit = fruit.id;
 
-    const img = document.createElement("img");
+    picture.setAttribute(
+      "aria-label",
+      "Fruit picture " + (index + 1)
+    );
 
-    img.src = IMAGE_URL + fruit + ".png";
-    img.alt = fruit;
-    img.draggable = false;
+    const image = document.createElement("img");
 
-    picture.appendChild(img);
+    image.src = fruit.image;
+    image.alt = fruit.name;
+    image.draggable = false;
+
+    picture.appendChild(image);
+
     $("pictures").appendChild(picture);
+
   });
+
 }
 
-// DRAW MATCHING LINES
+// ==========================================
+// 7. DRAW CONNECTING LINES
+// ==========================================
 
-function anchor(element, side) {
+function getPoint(element, side) {
+
   const rect = element.getBoundingClientRect();
-  const base = board.getBoundingClientRect();
+  const boardRect = board.getBoundingClientRect();
 
   return {
     x: (side === "right" ? rect.right : rect.left)
-       - base.left,
-    y: rect.top + rect.height / 2 - base.top
+       - boardRect.left,
+
+    y: rect.top + rect.height / 2
+       - boardRect.top
   };
+
 }
 
-function addLine(a, b, color) {
+function drawLine(from, to, color) {
+
   const line = document.createElementNS(
-    "http://www.w3.org/2000/svg", "line"
+    "http://www.w3.org/2000/svg",
+    "line"
   );
 
-  line.setAttribute("x1", a.x);
-  line.setAttribute("y1", a.y);
-  line.setAttribute("x2", b.x);
-  line.setAttribute("y2", b.y);
+  line.setAttribute("x1", from.x);
+  line.setAttribute("y1", from.y);
+  line.setAttribute("x2", to.x);
+  line.setAttribute("y2", to.y);
+
   line.setAttribute("stroke", color);
   line.setAttribute("stroke-width", "5");
   line.setAttribute("stroke-linecap", "round");
 
   svg.appendChild(line);
+
 }
 
 function redrawLines() {
+
   svg.replaceChildren();
 
-  matches.forEach(fruit => {
+  document.querySelectorAll(".word, .picture")
+    .forEach(element => {
+
+      element.classList.remove(
+        "connected",
+        "selected",
+        "completed"
+      );
+
+    });
+
+  connections.forEach((fruitId, wordId) => {
+
     const word = document.querySelector(
-      `.word[data-fruit="${fruit}"]`
+      `[data-word="${wordId}"]`
     );
 
     const picture = document.querySelector(
-      `.picture[data-fruit="${fruit}"]`
+      `[data-fruit="${fruitId}"]`
     );
 
-    addLine(
-      anchor(word, "right"),
-      anchor(picture, "left"),
-      "#22c55e"
+    if (!word || !picture) return;
+
+    const color = gameCompleted
+      ? "#16a34a"
+      : "#2563eb";
+
+    drawLine(
+      getPoint(word, "right"),
+      getPoint(picture, "left"),
+      color
     );
+
+    const className = gameCompleted
+      ? "completed"
+      : "connected";
+
+    word.classList.add(className);
+    picture.classList.add(className);
+
   });
 
-  if (drag) {
-    addLine(
-      anchor(drag.word, "right"),
-      drag.point,
-      "#3b82f6"
+  if (selectedWord && gameActive) {
+
+    const word = document.querySelector(
+      `[data-word="${selectedWord}"]`
     );
-  }
-}
 
-function selectWord(word) {
-  if (selected) {
-    selected.classList.remove("selected");
-  }
+    if (word) {
 
-  selected = word;
+      word.classList.add("selected");
 
-  if (selected) {
-    selected.classList.add("selected");
-  }
-}
+      if (previewPoint) {
 
-// CHECK ANSWER
+        drawLine(
+          getPoint(word, "right"),
+          previewPoint,
+          "#60a5fa"
+        );
 
-function checkMatch(word, picture) {
-  if (!running || !word || !picture) return;
+      }
 
-  const fruit = word.dataset.fruit;
-
-  if (matches.has(fruit)) return;
-
-  if (word.dataset.fruit === picture.dataset.fruit) {
-
-    matches.add(fruit);
-
-    word.classList.add("matched");
-    picture.classList.add("matched");
-
-    $("score").textContent = matches.size;
-    $("message").textContent = "🌟 Correct!";
-
-    selectWord(null);
-    redrawLines();
-
-    if (matches.size === fruits.length) {
-      finishGame();
     }
 
-  } else {
-
-    $("message").textContent = "❌ Try again!";
-
-    selectWord(null);
-    redrawLines();
-
-    const wrongLine = addWrongLine(word, picture);
-    setTimeout(() => wrongLine.remove(), 350);
   }
+
+  $("connectionCount").textContent =
+    connections.size;
+
+  $("checkButton").disabled =
+    !gameActive || connections.size !== fruits.length;
+
 }
 
-function addWrongLine(word, picture) {
-  addLine(
-    anchor(word, "right"),
-    anchor(picture, "left"),
-    "#ef4444"
-  );
+// ==========================================
+// 8. CONNECT OR CHANGE ANSWERS
+// ==========================================
 
-  return svg.lastChild;
-}
+function connectFruit(wordId, fruitId) {
 
-// MOUSE AND TOUCHSCREEN CONTROLS
+  if (!gameActive) return;
 
-board.addEventListener("pointerdown", event => {
-  if (!running || drag || event.button !== 0) return;
+  // Each picture can only have one connection.
 
-  const word = event.target.closest(".word");
+  for (const [otherWord, otherFruit] of connections) {
 
-  if (!word || matches.has(word.dataset.fruit)) return;
+    if (otherFruit === fruitId &&
+        otherWord !== wordId) {
 
-  event.preventDefault();
+      connections.delete(otherWord);
 
-  selectWord(word);
-
-  const base = board.getBoundingClientRect();
-
-  drag = {
-    word: word,
-    pointerId: event.pointerId,
-    startX: event.clientX,
-    startY: event.clientY,
-    point: {
-      x: event.clientX - base.left,
-      y: event.clientY - base.top
     }
-  };
 
-  board.setPointerCapture(event.pointerId);
+  }
+
+  connections.set(wordId, fruitId);
+
+  selectedWord = null;
+  previewPoint = null;
+
+  $("message").textContent = "";
 
   redrawLines();
+
+  // No checking takes place here.
+  // Every connection remains blue.
+
+}
+
+// ==========================================
+// 9. MOUSE AND TOUCH CONTROLS
+// ==========================================
+
+board.addEventListener("pointerdown", event => {
+
+  if (!gameActive || activePointer !== null) return;
+
+  if (event.pointerType === "mouse" &&
+      event.button !== 0) return;
+
+  const word = event.target.closest(".word");
+  const picture = event.target.closest(".picture");
+
+  if (word) {
+
+    event.preventDefault();
+
+    selectedWord = word.dataset.word;
+    activePointer = event.pointerId;
+
+    board.setPointerCapture(event.pointerId);
+
+    previewPoint = null;
+
+    redrawLines();
+
+  } else if (picture && selectedWord) {
+
+    event.preventDefault();
+
+    connectFruit(
+      selectedWord,
+      picture.dataset.fruit
+    );
+
+  }
+
 });
 
 board.addEventListener("pointermove", event => {
-  if (!drag || event.pointerId !== drag.pointerId) return;
 
-  const base = board.getBoundingClientRect();
+  if (!gameActive ||
+      event.pointerId !== activePointer ||
+      !selectedWord) return;
 
-  drag.point = {
-    x: event.clientX - base.left,
-    y: event.clientY - base.top
+  const rect = board.getBoundingClientRect();
+
+  previewPoint = {
+    x: event.clientX - rect.left,
+    y: event.clientY - rect.top
   };
 
   redrawLines();
+
 });
 
 board.addEventListener("pointerup", event => {
-  if (!drag || event.pointerId !== drag.pointerId) return;
 
-  const word = drag.word;
+  if (event.pointerId !== activePointer) return;
 
   const target = document.elementFromPoint(
     event.clientX,
@@ -509,238 +704,444 @@ board.addEventListener("pointerup", event => {
 
   const picture = target?.closest(".picture");
 
-  drag = null;
+  activePointer = null;
+  previewPoint = null;
 
-  if (board.hasPointerCapture(event.pointerId)) {
-    board.releasePointerCapture(event.pointerId);
+  if (picture && selectedWord) {
+
+    connectFruit(
+      selectedWord,
+      picture.dataset.fruit
+    );
+
+  } else {
+
+    redrawLines();
+
   }
+
+});
+
+function cancelDrag() {
+
+  activePointer = null;
+  previewPoint = null;
 
   redrawLines();
 
-  if (picture) {
-    checkMatch(word, picture);
-  }
-});
+}
 
-board.addEventListener("pointercancel", () => {
-  drag = null;
-  selectWord(null);
-  redrawLines();
-});
+board.addEventListener("pointercancel", cancelDrag);
 
-// ALTERNATIVE TAP OR CLICK MATCHING
+board.addEventListener(
+  "lostpointercapture",
+  cancelDrag
+);
+
+// Keyboard controls
 
 board.addEventListener("click", event => {
-  if (!running) return;
+
+  if (!gameActive || event.detail !== 0) return;
 
   const word = event.target.closest(".word");
   const picture = event.target.closest(".picture");
 
-  if (word && !matches.has(word.dataset.fruit)) {
-    selectWord(word);
+  if (word) {
+
+    selectedWord = word.dataset.word;
+    redrawLines();
+
+  } else if (picture && selectedWord) {
+
+    connectFruit(
+      selectedWord,
+      picture.dataset.fruit
+    );
+
   }
 
-  if (picture && selected) {
-    checkMatch(selected, picture);
-  }
 });
 
-window.addEventListener("resize", redrawLines);
+// ==========================================
+// 10. TIMER
+// ==========================================
 
-// START GAME
+function updateTimer() {
 
-function startGame() {
-  const name = $("playerName").value.trim();
+  if (!gameActive) return;
 
-  if (!name) {
-    $("setupMessage").textContent =
-      "Please enter your player name!";
-    return;
-  }
-
-  if (saving) return;
-
-  playerName = name;
-  round++;
-
-  clearInterval(timerInterval);
-
-  $("player").textContent = playerName;
-  $("score").textContent = "0";
-  $("timer").textContent = "0.00";
-  $("message").textContent = "Go! Match the fruits!";
-
-  $("setup").hidden = true;
-  $("game").hidden = false;
-
-  createBoard();
-
-  running = true;
-  startTime = performance.now();
-
-  timerInterval = setInterval(() => {
-    if (running) {
-      $("timer").textContent =
-        ((performance.now() - startTime) / 1000)
-        .toFixed(2);
-    }
-  }, 20);
-}
-
-// FINISH GAME
-
-async function finishGame() {
-  if (!running) return;
-
-  running = false;
-
-  clearInterval(timerInterval);
-
-  const seconds = Number(
-    ((performance.now() - startTime) / 1000)
-    .toFixed(2)
-  );
+  const seconds =
+    (performance.now() - startTime) / 1000;
 
   $("timer").textContent = seconds.toFixed(2);
 
-  $("message").textContent =
-    "🎉 Well done! All four fruits matched in " +
-    seconds.toFixed(2) + " seconds! Saving score...";
+}
 
-  saving = true;
-  $("restart").disabled = true;
+// ==========================================
+// 11. START GAME
+// ==========================================
+
+async function startGame() {
+
+  const name = $("playerName").value.trim();
+
+  if (!name) {
+
+    $("setupMessage").textContent =
+      "Please enter your name.";
+
+    return;
+
+  }
+
+  $("startButton").disabled = true;
+
+  $("setupMessage").textContent =
+    "Loading fruit pictures...";
 
   try {
 
-    await saveScore(playerName, seconds);
-
-    $("message").textContent =
-      "🎉 Well done! " + seconds.toFixed(2) +
-      " seconds! Score saved.";
-
-    await loadLeaderboard();
+    await preloadImages();
 
   } catch (error) {
 
-    $("message").textContent =
-      "🎉 Finished in " + seconds.toFixed(2) +
-      " seconds, but the score could not be saved.";
+    $("setupMessage").textContent =
+      "Unable to load fruit pictures. Please try again.";
 
-    console.error(error);
+    $("startButton").disabled = false;
 
-  } finally {
+    return;
 
-    saving = false;
-    $("restart").disabled = false;
   }
+
+  playerName = name;
+
+  $("setup").style.display = "none";
+  $("game").style.display = "block";
+
+  $("playerDisplay").textContent = playerName;
+
+  beginRound();
+
 }
 
-// SAVE SCORE TO SUPABASE
+function beginRound() {
+
+  clearInterval(timerInterval);
+
+  connections = new Map();
+
+  selectedWord = null;
+  activePointer = null;
+  previewPoint = null;
+
+  gameCompleted = false;
+  gameActive = true;
+
+  $("timer").textContent = "0.00";
+
+  $("message").textContent = "";
+  $("saveStatus").textContent = "";
+
+  $("checkButton").style.display = "inline-block";
+  $("clearButton").style.display = "inline-block";
+  $("playAgain").style.display = "none";
+
+  buildBoard();
+  redrawLines();
+
+  startTime = performance.now();
+
+  timerInterval = setInterval(updateTimer, 30);
+
+}
+
+// ==========================================
+// 12. CHECK ANSWERS
+// ==========================================
+
+async function checkAnswers() {
+
+  if (!gameActive) return;
+
+  if (connections.size !== fruits.length) return;
+
+  const allCorrect = fruits.every(fruit =>
+
+    connections.get(fruit.id) === fruit.id
+
+  );
+
+  if (!allCorrect) {
+
+    $("message").style.color = "#b45309";
+
+    $("message").textContent =
+      "Try again!";
+
+    // No correct or incorrect answers revealed.
+    // All lines remain blue.
+    // The timer continues running.
+
+    return;
+
+  }
+
+  // All four answers are correct.
+
+  const completionTime = Number(
+    ((performance.now() - startTime) / 1000)
+      .toFixed(2)
+  );
+
+  gameActive = false;
+  gameCompleted = true;
+
+  selectedWord = null;
+  previewPoint = null;
+
+  clearInterval(timerInterval);
+
+  $("timer").textContent =
+    completionTime.toFixed(2);
+
+  $("message").style.color = "#15803d";
+
+  $("message").textContent =
+    "🎉 Congratulations! All answers are correct!";
+
+  $("checkButton").style.display = "none";
+  $("clearButton").style.display = "none";
+
+  redrawLines();
+
+  $("saveStatus").textContent =
+    "Saving your score...";
+
+  const saved = await saveScore(
+    playerName,
+    completionTime
+  );
+
+  if (saved) {
+
+    $("saveStatus").textContent =
+      "✓ Score saved successfully!";
+
+    await loadLeaderboard();
+
+  } else {
+
+    $("saveStatus").textContent =
+      "Game completed, but score could not be saved.";
+
+  }
+
+  $("playAgain").style.display = "inline-block";
+
+}
+
+// ==========================================
+// 13. CLEAR ALL CONNECTIONS
+// ==========================================
+
+function clearConnections() {
+
+  if (!gameActive) return;
+
+  connections.clear();
+
+  selectedWord = null;
+  previewPoint = null;
+
+  $("message").textContent = "";
+
+  redrawLines();
+
+  // Timer continues running.
+
+}
+
+// ==========================================
+// 14. SAVE SCORE TO SUPABASE
+// ==========================================
 
 async function saveScore(name, seconds) {
 
-  const response = await fetch(SCORE_URL, {
-    method: "POST",
+  try {
 
-    headers: {
-      "apikey": SUPABASE_KEY,
-      "Content-Type": "application/json",
-      "Prefer": "return=minimal"
-    },
+    const response = await fetch(TABLE_URL, {
 
-    body: JSON.stringify({
-      player_name: name,
-      time_seconds: seconds
-    })
-  });
+      method: "POST",
 
-  if (!response.ok) {
-    throw new Error(await response.text());
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+
+      body: JSON.stringify({
+
+        player_name: name,
+        time_seconds: seconds
+
+      })
+
+    });
+
+    if (!response.ok) {
+
+      throw new Error(await response.text());
+
+    }
+
+    return true;
+
+  } catch (error) {
+
+    console.error("Score saving error:", error);
+
+    return false;
+
   }
+
 }
 
-// LOAD TOP 10 FASTEST SCORES
+// ==========================================
+// 15. LOAD TOP 10 LEADERBOARD
+// ==========================================
 
 async function loadLeaderboard() {
+
+  const leaderboard = $("leaderboard");
 
   try {
 
     const response = await fetch(
-      SCORE_URL +
+
+      TABLE_URL +
       "?select=player_name,time_seconds" +
-      "&order=time_seconds.asc&limit=10",
+      "&order=time_seconds.asc,id.asc" +
+      "&limit=10",
 
       {
         headers: {
           "apikey": SUPABASE_KEY
-        }
+        },
+
+        cache: "no-store"
       }
+
     );
 
     if (!response.ok) {
+
       throw new Error(await response.text());
+
     }
 
     const scores = await response.json();
 
-    $("ranking").replaceChildren();
+    leaderboard.replaceChildren();
 
     if (scores.length === 0) {
-      $("ranking").textContent =
-        "No scores yet. Be the first!";
+
+      const row = leaderboard.insertRow();
+
+      const cell = row.insertCell();
+
+      cell.colSpan = 3;
+      cell.textContent = "No scores yet. Be the first!";
+
       return;
+
     }
 
-    scores.forEach((entry, index) => {
+    scores.forEach((score, index) => {
 
-      const row = document.createElement("div");
-      row.className = "rank";
-
-      const name = document.createElement("span");
-      const time = document.createElement("span");
+      const row = leaderboard.insertRow();
 
       const medals = ["🥇", "🥈", "🥉"];
 
-      name.textContent =
-        (medals[index] || (index + 1) + ".") +
-        " " + entry.player_name;
+      row.insertCell().textContent =
+        medals[index] || index + 1;
 
-      time.textContent =
-        Number(entry.time_seconds).toFixed(2) + "s";
+      row.insertCell().textContent =
+        score.player_name;
 
-      row.append(name, time);
+      row.insertCell().textContent =
+        Number(score.time_seconds).toFixed(2) + "s";
 
-      $("ranking").appendChild(row);
     });
 
   } catch (error) {
 
-    $("ranking").textContent =
-      "Unable to load leaderboard.";
+    console.error("Leaderboard error:", error);
 
-    console.error(error);
+    leaderboard.replaceChildren();
+
+    const row = leaderboard.insertRow();
+
+    const cell = row.insertCell();
+
+    cell.colSpan = 3;
+    cell.textContent = "Unable to load leaderboard.";
+
   }
+
 }
 
-// BUTTON CONTROLS
+// ==========================================
+// 16. BUTTON CONTROLS
+// ==========================================
 
-$("start").addEventListener("click", startGame);
+$("startButton").addEventListener(
+  "click",
+  startGame
+);
 
-$("restart").addEventListener("click", startGame);
+$("checkButton").addEventListener(
+  "click",
+  checkAnswers
+);
+
+$("clearButton").addEventListener(
+  "click",
+  clearConnections
+);
+
+$("playAgain").addEventListener(
+  "click",
+  beginRound
+);
 
 $("playerName").addEventListener("keydown", event => {
-  if (event.key === "Enter" && !$("start").disabled) {
+
+  if (event.key === "Enter" &&
+      !$("startButton").disabled) {
+
     startGame();
+
   }
+
 });
 
-// INITIALISE
+window.addEventListener("resize", redrawLines);
 
-preloadImages();
+if (typeof ResizeObserver !== "undefined") {
+
+  new ResizeObserver(redrawLines).observe(board);
+
+}
+
+// ==========================================
+// 17. INITIALISE LEADERBOARD
+// ==========================================
+
 loadLeaderboard();
 
 </script>
 
 </body>
 </html>
-
